@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remove Extra Spaces</title>
+    <meta name="description" content="Clean up text copied from terminal apps. Remove trailing whitespace and normalize indentation." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂</text></svg>" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>✂ Remove Extra Spaces</h1>
+        <p class="subtitle">Clean up text from terminal apps</p>
+      </header>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>Leading whitespace:</label>
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-mode="normalize">Normalize</button>
+            <button class="toggle-btn" data-mode="strip">Strip all</button>
+            <button class="toggle-btn" data-mode="keep">Keep</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>
+            <input type="checkbox" id="trim-trailing" checked />
+            Trim trailing spaces
+          </label>
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="panel">
+          <div class="panel-header">
+            <span>Input</span>
+            <button class="btn-clear" id="clear-btn">Clear</button>
+          </div>
+          <textarea id="input" placeholder="Paste your text here..." spellcheck="false" autofocus></textarea>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <span>Output</span>
+            <button class="btn-copy" id="copy-btn">Copy</button>
+          </div>
+          <textarea id="output" readonly spellcheck="false" placeholder="Cleaned text appears here..."></textarea>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
